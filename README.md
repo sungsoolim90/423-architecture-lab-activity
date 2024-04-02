@@ -105,9 +105,15 @@ Quick introduction to Hashing, Encryption, Keys, and Identity.
 
 Hashing is a method of transforming data into a fixed-length string of characters. The hash function takes input data and generates a hash code that is unique to that data. Emphasize that the output of a hash function cannot be reversed to recover the original data. ![Hashing Explained](https://www.thesslstore.com/blog/wp-content/uploads/2018/12/Hashing-Example.png)
 
-#### ﻿﻿﻿Use case for hashing
+#### Use case for hashing
 
-Hashing is commonly used in password storage. When a user creates a password, the password is hashed and stored in a database. When the user tries to log in, the entered password is hashed and compared to the stored hash. If the hashes match, the user is authenticated.
+Hashing is commonly used in password storage. When a user creates a password, the password is hashed and stored in a database. When the user tries to log in, the entered password is hashed and compared to the stored hash. If the hashes match, the user is authenticated. It is also very commonly used for identifying files based on their content. A distributor may publish the hash for a particular version of their software package. The user can then locally produce a hash of the software using the same hashing algorithm, and verify that it matches the published hash.
+
+```shell
+md5 README.md > checksum.md5
+cat checksum.md5
+md5 -c checksum.md5
+```
 
 ---
 
@@ -123,12 +129,32 @@ Encryption is the process of converting plain text into a coded message. Encrypt
 
 One secret key can be used to encode and decode messages. This works great if all the parties have access to the secret key. But how do they get that secret key in a safe manner? ![[Pasted image 20230403221320.png]]
 
+```shell
+cat plaintext.txt
+openssl enc -d -aes-256-cbc -pbkdf2 -in encrypted.enc -out decrypted.txt
+cat encrypted.enc
+openssl enc -d -aes-256-cbc -pbkdf2 -in encrypted.enc -out decrypted.txt
+cat decrypted.txt
+```
+
 ---
 
 ##### Asymmetric Encryption
 
 Public/Private Key Pairs are used to safely encode, share, and decode sensitive data. The public key can _only_ encrypt messages and the private key can _only_ decrypt messages. Because of this, a potential receiver can share their public key safely to any sender who will then use the public key to encrypt data that only the recipient will be able to decrypt. ![[Pasted image 20230403221157.png]]
 Similarly, asymmetric encryption can be used to verify identity. A sender will "sign" some piece of data that they wish to share; along with it they will publish the public key corresponding to their "signing key". Users can then "verify" that the data they have downloaded actually originated from the intended entity by checking it against the trusted public key.
+
+```shell
+openssl genpkey -algorithm RSA -out private_key.pem
+openssl rsa -pubout -in private_key.pem -out public_key.pem
+cat public_key.pem
+
+cat plaintext.txt
+openssl pkeyutl -encrypt -pubin -inkey public_key.pem -in plaintext.txt -out encrypted.enc
+cat encrypted.enc
+openssl pkeyutl -decrypt -inkey private_key.pem -in encrypted.enc -out decrypted.txt
+cat decrypted.txt
+```
 
 ---
 
