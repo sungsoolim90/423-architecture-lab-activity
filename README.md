@@ -107,7 +107,7 @@ Quick introduction to Hashing, Encryption, Keys, and Identity.
 
 Hashing is a method of transforming data into a fixed-length string of characters. The hash function takes input data and generates a hash code that is unique to that data. Emphasize that the output of a hash function cannot be reversed to recover the original data. ![Hashing Explained](https://www.thesslstore.com/blog/wp-content/uploads/2018/12/Hashing-Example.png)
 
-#### ﻿﻿﻿Use case for hashing
+#### Use case for hashing
 
 Hashing is commonly used in password storage. When a user creates a password, the password is hashed and stored in a database. When the user tries to log in, the entered password is hashed and compared to the stored hash. If the hashes match, the user is authenticated.
 
@@ -123,14 +123,19 @@ Encryption is the process of converting plain text into a coded message. Encrypt
 
 ##### Symmetric Encryption
 
-One secret key can be used to encode and decode messages. This works great if all the parties have access to the secret key. But how do they get that secret key in a safe manner? ![[Pasted image 20230403221320.png]]
+One secret key can be used to encode and decode messages. This works great if all the parties have access to the secret key. But how do they get that secret key in a safe manner?
+
+![Symmetric Encryption](https://www.thesslstore.com/blog/wp-content/uploads/2020/11/how-encryption-works-symmetric-encryption.png)
 
 ---
 
 ##### Asymmetric Encryption
 
-Public/Private Key Pairs are used to safely encode, share, and decode sensitive data. The public key can _only_ encrypt messages and the private key can _only_ decrypt messages. Because of this, a potential receiver can share their public key safely to any sender who will then use the public key to encrypt data that only the recipient will be able to decrypt. ![[Pasted image 20230403221157.png]]
+Public/Private Key Pairs are used to safely encode, share, and decode sensitive data. The public key can _only_ encrypt messages and the private key can _only_ decrypt messages. Because of this, a potential receiver can share their public key safely to any sender who will then use the public key to encrypt data that only the recipient will be able to decrypt.
+
 Similarly, asymmetric encryption can be used to verify identity. A sender will "sign" some piece of data that they wish to share; along with it they will publish the public key corresponding to their "signing key". Users can then "verify" that the data they have downloaded actually originated from the intended entity by checking it against the trusted public key.
+
+![Symmetric Encryption](https://www.thesslstore.com/blog/wp-content/uploads/2020/12/how-asymmetric-encryption-works.png)
 
 ---
 
