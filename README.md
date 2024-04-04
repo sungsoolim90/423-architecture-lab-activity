@@ -82,7 +82,7 @@ We will be using Diagrams.net (formerly called Draw.io) for creating architectur
 5. Example using resources instead of services
 6. Example of a simplified network diagram
 
-See Examples in the [diagrams folder](./diagrams)
+See starter template in [./architecture-starter.drawio](./architecture-starter.drawio)
 
 ---
 
